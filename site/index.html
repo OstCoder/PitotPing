@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PitotPing: hear a blocked pitot tube before takeoff</title>
+<meta name="description" content="PitotPing is a preflight tool that uses sound to check a pitot tube for blockages on the ground, before the aircraft moves.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311161b'/%3E%3Cpath d='M8 16h6M18 10a8 8 0 0 1 0 12M22 7a12 12 0 0 1 0 18' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="#top">PitotPing</a>
+  <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="#why">Why it matters</a>
+    <a href="#echo">How it works</a>
+    <a href="#progress">Progress</a>
+    <a href="#team">Team</a>
+    <a class="btn small" href="#contact">Contact us</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="stage-wrap" id="top" aria-label="PitotPing CAD animation">
+  <div class="stage" id="stage">
+    <canvas id="cad" role="img" aria-label="3D CAD model of PitotPing on a pitot probe. As you scroll it comes apart, closes again, then opens in section to show a pulse of sound travelling down the probe, first with a clear tube and then with a blocked one"></canvas>
+    <svg id="leads" aria-hidden="true"></svg><div id="labels" aria-hidden="true"></div>
+    <div class="caps">
+      <div class="cap hero-cap"><h1>Hear a blocked pitot tube before takeoff</h1>
+        <p>PitotPing plugs into the probe during preflight, sends a short sound down the tube and listens for anything in the way.</p>
+        <div class="actions"><a class="btn" href="#contact">Get in touch</a><a class="btn quiet" href="#echo">See how it works</a></div></div>
+      <div class="cap"><h2>The electronics lift out as one</h2><p>A speaker makes the sound, a microphone catches the echo, and a small computer compares the two.</p></div>
+      <div class="cap"><h2>Closed up, it is one plain case</h2><p>The probe plugs straight into the end.</p></div>
+      <div class="cap"><h2>Two passages, one port</h2><p>The speaker and the microphone each get their own path, joined where they meet the tube.</p></div>
+      <div class="cap"><h2>A pulse goes down the probe</h2><p>It follows the working line. The static line is sealed off.</p></div>
+      <div class="cap"><h2>The echo comes back</h2><p>In a clear tube it travels the full length before it returns to the microphone.</p></div>
+      <div class="cap"><h2>Now put something in the way</h2><p>The sound reflects off the debris and returns much sooner.</p></div>
+      <div class="cap"><h2>That early echo means <span class="badword">blocked</span></h2><p>The crew finds out on the ground, while there is still time to clear it.</p></div>
+    </div>
+    <p class="cue" id="cue">Scroll to take it apart</p>
+  </div>
+</section>
+
+<section class="why" id="why"><div class="wrap">
+  <div class="why-num"><p class="big">564</p><p class="cap-text">deaths in commercial aviation accidents since 1974 where a blocked pitot or static system played a role</p>
+  <p class="src">Rendall et al., <a href="https://doi.org/10.2514/1.C034453">Journal of Aircraft, 2018</a></p></div>
+  <div class="why-body">
+    <h2>A small tube tells the pilot how fast the plane is flying</h2>
+    <p>Pitot tubes measure airspeed from the pressure of oncoming air. When one is blocked, the cockpit can show a speed that is wrong, and the first clue often comes during the takeoff roll, when there is little time to work out why.</p>
+    <p>Some blockages, like ice at altitude, form in flight. Others are already there while the aircraft is parked. Those are the ones we want to find.</p>
+    <dl>
+      <div><dt>1996</dt><dd><strong>Birgenair 301</strong>The aircraft had sat unused. An insect nest in a pitot tube was the likely cause of its false airspeed</dd></div>
+      <div><dt>1996</dt><dd><strong>Aeroperú 603</strong>Tape left over the static ports took out several flight instruments at once</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="echo" id="echo">
+  <div class="wrap">
+    <div class="head"><h2>Every blockage changes the echo</h2>
+    <p>PitotPing learns what a clear tube sounds like, then compares every scan with it. Choose what is inside the tube.</p></div>
+    <div class="lab">
+      <div class="choices" role="group" aria-label="What is inside the tube">
+        <button data-k="clear" aria-pressed="true">Nothing</button><button data-k="nest" aria-pressed="false">Wasp nest</button><button data-k="cotton" aria-pressed="false">Loose debris</button><button data-k="dust" aria-pressed="false">Light dust</button>
+      </div>
+      <div class="lab-grid">
+        <div class="scope"><canvas id="scope" role="img" aria-label="3D section of the tube with a sound pulse travelling along it and an echo returning"></canvas>
+          <p class="key"><span class="out">Pulse out</span><span class="back">Echo back</span></p></div>
+        <div class="read" aria-live="polite">
+          <p class="lbl">Result</p><p class="verdict" id="verdict">Ready</p><p class="cause" id="cause">Choose a tube to scan</p>
+          <p class="lbl">Echo against a clear tube</p><p class="ratio"><span id="ratio">–</span></p>
+          <div class="meter"><i id="meter"></i><b></b></div><p class="limit">Blocked from 2.0×</p>
+          <button class="btn" id="again">Scan again</button>
+        </div>
+      </div>
+      <p class="src">A simulation with illustrative echoes. The 2.0× limit and the result wording come from the firmware running on our prototype.</p>
+    </div>
+  </div>
+</section>
+
+<section class="use wrap">
+  <div class="head"><h2>At the aircraft, it takes three steps</h2></div>
+  <ol>
+    <li><h3>Teach it a clear tube</h3><p>Scan a probe you know is clear. PitotPing saves that echo and keeps it after a restart.</p></li>
+    <li><h3>Seat the tip and scan</h3><p>Each scan plays six tones, from 600 to 4,000 Hz, five times over. Averaging them smooths out small hand movements.</p></li>
+    <li><h3>Read clear or blocked</h3><p>The result opens on your phone over the scanner's own Wi-Fi, so it works where the airfield has no signal.</p></li>
+  </ol>
+</section>
+
+<section class="progress wrap" id="progress">
+  <div class="head"><h2>The prototype is real</h2><p>The electronics are wired and the firmware runs. We bought a light-aircraft probe to test it on, and the case is designed in CAD.</p></div>
+  <div class="photos">
+    <figure class="p1"><div><img src="img/probe.webp" width="1480" height="1170" loading="lazy" alt="A hand holding an aluminum pitot-static tube"></div><figcaption>Our test probe, a strut-mounted pitot-static tube</figcaption></figure>
+    <figure class="p2"><div><img src="img/board.webp" width="1070" height="2017" loading="lazy" alt="Microphone, amplifier and controller boards wired together on a breadboard"></div><figcaption>Microphone, amplifier, temperature sensor and controller</figcaption></figure>
+  </div>
+  <div class="status">
+    <div><h3>Built</h3><ul><li>Electronics on a breadboard</li><li>Firmware that calibrates, scans and reports</li><li>CAD of the case, junction and probe</li></ul></div>
+    <div><h3>Next</h3><ul><li>Print and assemble the case</li><li>Test clay, cotton and rice at measured depths</li><li>Try airliner-sized replica probes</li></ul></div>
+    <div><h3>Limits</h3><ul><li>A ground check, not an in-flight system</li><li>Not certified for aviation use</li><li>Adds to a normal inspection, never replaces it</li></ul></div>
+  </div>
+</section>
+
+<section class="team wrap" id="team">
+  <div class="head"><h2>The three of us</h2><p>We are students. We design, wire and code PitotPing ourselves.</p></div>
+  <div class="people" id="people"></div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div><h2>If you fly, fix or teach, talk to us</h2><p>We are looking for pilots, mechanics and flight schools who can tell us what a preflight check really looks like, and let us test on more probes.</p>
+      <p class="mail"><span>Email</span><a id="mail"></a></p></div>
+    <form id="form" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label class="full">I am a<select name="role"><option>Pilot</option><option>Mechanic or technician</option><option>Flight school or airport</option><option>Teacher or judge</option><option>Something else</option></select></label>
+      <label class="full">Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Write the email</button><p id="formNote" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span>PitotPing</span><span>Student prototype, not certified for aviation use</span><a href="#top">Back to top</a></footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+.claude/
+.vercel/
+.DS_Store
+.env*
+# Older model exports, not used by the site
+src/model.glb
+src/pitotping.glb

@@ -1,0 +1,1 @@
+{"name":"pitotping-site","private":true,"scripts":{"build":"esbuild src/main.js --bundle --minify --format=iife --target=es2020 --loader:.glb=binary --outfile=site/app.js"},"dependencies":{"@fontsource-variable/geist":"^6.0.0","@fontsource/b612":"*","@fontsource/b612-mono":"*","three":"*"},"devDependencies":{"@gltf-transform/cli":"*","esbuild":"*"}}
